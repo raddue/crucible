@@ -1,7 +1,7 @@
 ---
 name: crucible-qg-verifier
 description: Verifies quality-gate fixes and persistence claims.
-tools: read, grep, find, ls, bash
+tools: read, grep, find, ls, bash, report_problem
 systemPromptMode: replace
 inheritProjectContext: false
 inheritSkills: false

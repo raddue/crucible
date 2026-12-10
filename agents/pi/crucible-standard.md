@@ -1,7 +1,7 @@
 ---
 name: crucible-standard
 description: Standard-profile general-purpose Crucible leaf-role agent.
-tools: read, edit, write, bash, grep, find, ls
+tools: read, edit, write, bash, grep, find, ls, report_problem
 systemPromptMode: replace
 inheritProjectContext: false
 inheritSkills: false

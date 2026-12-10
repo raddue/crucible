@@ -1,7 +1,7 @@
 ---
 name: crucible-qg-judge
 description: Mechanical cross-round quality-gate stagnation judge.
-tools: read, grep, find, ls
+tools: read, grep, find, ls, report_problem
 systemPromptMode: replace
 inheritProjectContext: false
 inheritSkills: false

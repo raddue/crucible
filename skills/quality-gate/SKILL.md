@@ -1,6 +1,6 @@
 ---
 name: quality-gate
-description: Iterative red-teaming of any artifact (design docs, plans, code, hypotheses, mockups). Loops until clean or stagnation. Invoked by artifact-producing skills or their parent orchestrator.
+description: Iterative red-team and fix loop for design docs, plans, code, hypotheses, and mockups. Loops until clean or stagnation. Invoked by artifact-producing skills or their parent orchestrator.
 origin: crucible
 ---
 
@@ -155,14 +155,14 @@ are available:
 
 ### Scoring Invariant (INV-2)
 
-**CRITICAL: External findings do NOT affect the scoring algorithm.**
+**External findings do not affect the scoring algorithm.**
 
 - The weighted score (Fatal=3, Significant=1) is computed from **host red-team
   findings ONLY**
 - External findings are appended to round output for visibility
 - External findings are added to the fix journal context (so the fix agent sees
   them as additional perspective)
-- External findings are NEVER inputs to the stagnation detection scoring
+- External findings are not inputs to the stagnation detection scoring
 
 This invariant is load-bearing. The quality gate's convergence guarantees depend
 on a single, consistent scoring source. Mixing external signal into scoring
@@ -842,7 +842,7 @@ Code artifacts vary in size. The orchestrator prepares the artifact based on sco
 - **Medium implementations (500-2000 lines):** Pass full source of high-risk files (new files, files with complex logic changes) + summaries of routine changes (imports, wiring, boilerplate). Include a change manifest listing all files with 1-line descriptions.
 - **Large implementations (>2000 lines):** Split into logical chunks (by subsystem, module, or feature boundary). Run a quality gate on each chunk, then a final cross-chunk round reviewing the integration points. Present the chunking plan to the user before proceeding. See Chunked Gate Counter Semantics below for how round numbering, consensus cadence, and the suppression threshold apply across chunks. **Chunked compaction recovery:** Use a parent run-id for the entire chunked gate. Write `chunk-manifest.md` (lists all chunks with gated/pending status) to the parent scratch directory. Per-chunk round files go in `chunk-N/` subdirectories. Only delete the parent scratch directory after the final cross-chunk round completes. The `active-run.md` marker references the parent run-id throughout.
 
-**Grudge pre-flight (regression-oracle, #271).** On round 1, query the **Book of Grudges** for the gated files and include any matches in the red-team dispatch context as known prior regressions to check against — a reviewer should weight a past grudge on a touched file heavily. Resolve the helper by absolute path from the plugin root — `plugin_root="$(realpath "<this-skill-base-dir>/../..")"` — and run `python3 "$plugin_root/scripts/grudge_query.py" <gated files…> --with-signatures`. Best-effort: if unresolved, emit a one-line stderr warning and continue — a missing pre-flight must NEVER block the gate. See `skills/grudge/SKILL.md`.
+**Grudge pre-flight (regression-oracle, #271).** On round 1, query the **Book of Grudges** for the gated files and include any matches in the red-team dispatch context as known prior regressions to check against — a reviewer should weight a past grudge on a touched file heavily. Resolve the helper by absolute path from the plugin root — `plugin_root="$(realpath "<this-skill-base-dir>/../..")"` — and run `python3 "$plugin_root/scripts/grudge_query.py" <gated files…> --with-signatures`. Best-effort: if unresolved, emit a one-line stderr warning and continue — a missing pre-flight does not block the gate. See `skills/grudge/SKILL.md`.
 
 ### Chunked Gate Counter Semantics
 
