@@ -1,7 +1,7 @@
 ---
 name: crucible-qg-fix
 description: Applies scoped fixes directed by Crucible quality-gate.
-tools: read, edit, write, bash, grep, find, ls
+tools: read, edit, write, bash, grep, find, ls, report_problem
 systemPromptMode: replace
 inheritProjectContext: false
 inheritSkills: false
